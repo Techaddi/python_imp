@@ -88,7 +88,7 @@
 #         cout+=1
 # print(cout)
    
-import numpy as np
+# import numpy as np
 
 # l1=[1,2,3,4]
 # l2=[4,5,6,7]
@@ -158,8 +158,8 @@ import numpy as np
 # print(two_sum([1,2,3,4,5,3],6))
 
 
-a=[1,2,3,4,5,6,7,8,9]
-print([x for x in range(0,100) if x%2!=0])
+# a=[1,2,3,4,5,6,7,8,9]
+# print([x for x in range(0,100) if x%2!=0])
 
 # arr=np.asarray(
 #    [l1])
@@ -190,18 +190,95 @@ print([x for x in range(0,100) if x%2!=0])
 
 
 # ---decorator
-def decorator(fun):
-    def wrapper(*args,**kargs):
-        print("Hello Bhai")
-        fun(*args,**kargs)
-        print("kais hai")
-    return wrapper
+# def decorator(fun):
+#     def wrapper(*args,**kargs):
+#         print("Hello Bhai")
+#         fun(*args,**kargs)
+#         print("kais hai")
+#     return wrapper
 
-@decorator
-def ptr(s):
-    print(s)
+# @decorator
+# def ptr(s):
+#     print(s)
 
-ptr("ankit")
+#ptr("ankit")
+
+import threading
+import time
+
+# def print_number(n):
+#     for i in range(0,n):
+#         print(i)
+        
+# def print_charector(s):
+#     for i in s:
+#         print(i)
+        
+# t1=threading.Thread(print_number(5))
+# t2=threading.Thread(print_charector("ankit"))
+
+# t1.start()
+# t2.start()
+
+# t1.join()
+# t2.join()
+
+# print("done")
+
+
+# def work():
+#     print("Hello bro")
+#     time.sleep(2)
+#     print("kaise ho")
+
+# threads=[]
+# for i in range(5):
+#     t=threading.Thread(target=work)
+#     threads.append(t)
+#     t.start()
+
+# for t2 in threads:
+#     t2.join()
+
+
+import threading, time
+import requests
+from bs4 import BeautifulSoup
+# def work(num):
+#     print(f"Thread {num}: Hello bro")
+#     time.sleep(2)
+#     print(f"Thread {num}: Kaise ho")
+
+# threads = []
+# for i in range(5):
+#     t = threading.Thread(target=work, args=(i,))  # pass i
+#     threads.append(t)
+#     t.start()
+
+# for t2 in threads:
+#     t2.join()
+
+def Scrap(url):
+    print("Scrappin..")
+    res=requests.get(url=url,timeout=5)
+    soap=BeautifulSoup(res.text,"html.parser")
+    print(soap.title.string if soap.title else "No title found")
+   
+urls=['https://ankitsir.pythonanywhere.com','https://tipl.in']
+start=time.time()
+threads=[]
+for url in urls:
+    t=threading.Thread(target=Scrap,args=(url,))
+    threads.append(t)
+    t.start()
+for i in threads:
+    i.join()
+
+print(f"\n⏱️ Finished in {time.time() - start:.2f} seconds")
+
+
+
+
 
 
 
